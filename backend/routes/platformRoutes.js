@@ -1,0 +1,12 @@
+const r=require('express').Router(),c=require('../controllers/platformController'),attempt=require('../controllers/attemptController'),catalog=require('../controllers/catalogController'),{protect,authorize}=require('../middleware/auth');r.use(protect);
+r.get('/admin/stats',authorize('admin'),c.stats);r.get('/admin/reports',authorize('admin'),c.reports);r.get('/admin/users',authorize('admin'),c.users);r.post('/admin/users',authorize('admin'),c.createUser);r.patch('/admin/users/:id',authorize('admin'),c.setUser);r.delete('/admin/users/:id',authorize('admin'),c.deleteUser);
+r.get('/candidates',authorize('admin','recruiter'),c.candidates);
+r.get('/catalog/:kind',catalog.list);r.post('/catalog/:kind',authorize('admin'),catalog.create);r.patch('/catalog/:kind/:id',authorize('admin'),catalog.update);r.delete('/catalog/:kind/:id',authorize('admin'),catalog.remove);
+r.get('/challenges',c.challenges);r.post('/challenges',authorize('admin','recruiter'),c.createChallenge);r.get('/challenges/:id/test-cases',authorize('admin','recruiter'),c.challengeTestCases);r.put('/challenges/:id/test-cases',authorize('admin','recruiter'),c.updateChallengeTestCases);r.patch('/challenges/:id',authorize('admin','recruiter'),c.updateChallenge);r.delete('/challenges/:id',authorize('admin','recruiter'),c.deleteChallenge);
+r.get('/assessments',c.assessments);r.post('/assessments',authorize('admin','recruiter'),c.createAssessment);r.patch('/assessments/:id',authorize('admin','recruiter'),c.updateAssessment);r.patch('/assessments/:id/shortlist',authorize('admin','recruiter'),c.shortlistCandidate);r.delete('/assessments/:id',authorize('admin','recruiter'),c.deleteAssessment);r.get('/submissions',c.submissions);r.get('/submission-attempts/:id',authorize('admin','recruiter'),c.assessmentSubmissionDetails);r.get('/submissions/:id',authorize('admin','recruiter'),c.submissionDetails);r.post('/submissions',authorize('candidate'),c.submit);module.exports=r;
+r.post('/assessments/:id/start',authorize('candidate'),attempt.start);
+r.get('/attempts/:id',authorize('candidate'),attempt.get);
+r.put('/attempts/:id/answer',authorize('candidate'),attempt.save);
+r.post('/attempts/:id/submit',authorize('candidate'),attempt.submit);
+r.post('/attempts/:id/test',authorize('candidate'),attempt.test);
+r.get('/attempts/:id/jobs/:jobId',authorize('candidate'),attempt.job);

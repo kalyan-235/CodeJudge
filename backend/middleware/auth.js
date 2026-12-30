@@ -1,0 +1,3 @@
+const jwt=require('jsonwebtoken');const User=require('../models/User');
+exports.protect=async(req,res,next)=>{try{const token=(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!token)return res.status(401).json({message:'Authentication required'});const d=jwt.verify(token,process.env.JWT_SECRET);const u=await User.findById(d.id);if(!u||!u.isActive)return res.status(401).json({message:'Account unavailable'});req.user=u;next();}catch(e){return res.status(401).json({message:'Invalid or expired token'});}};
+exports.authorize=(...roles)=>(req,res,next)=>req.user&&roles.includes(req.user.role)?next():res.status(403).json({message:'You do not have permission'});

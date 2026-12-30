@@ -1,0 +1,3 @@
+const mongoose=require('mongoose');
+const exampleSchema=new mongoose.Schema({input:{type:String,default:''},expectedOutput:{type:String,default:''}},{_id:false});
+module.exports=mongoose.model('Challenge',new mongoose.Schema({title:{type:String,required:true},description:{type:String,required:true},difficulty:{type:String,enum:['Easy','Medium','Hard'],default:'Easy'},category:{type:String,default:''},language:{type:[String],default:['javascript','python']},starterCode:String,examples:{type:[exampleSchema],default:[]},sampleInput:String,sampleOutput:String,testCases:{type:[exampleSchema],default:[],select:false},createdBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'}},{timestamps:true}));

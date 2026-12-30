@@ -1,0 +1,4 @@
+const mongoose=require('mongoose');
+const schema=new mongoose.Schema({candidate:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},challenge:{type:mongoose.Schema.Types.ObjectId,ref:'Challenge',required:true},assessment:{type:mongoose.Schema.Types.ObjectId,ref:'Assessment'},attempt:{type:mongoose.Schema.Types.ObjectId,ref:'AssessmentAttempt'},language:{type:String,required:true},sourceCode:{type:String,required:true},status:{type:String,enum:['ungraded','queued','accepted','wrong_answer','runtime_error','compile_error'],default:'ungraded'},passedTests:{type:Number,default:0},totalTests:{type:Number,default:0},output:String,executionMs:Number},{timestamps:true});
+schema.index({attempt:1,challenge:1},{unique:true,partialFilterExpression:{attempt:{$exists:true}}});
+module.exports=mongoose.model('Submission',schema);
